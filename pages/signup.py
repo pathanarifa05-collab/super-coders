@@ -35,8 +35,8 @@ def show():
         </div>
         """, unsafe_allow_html=True)
 
-        st.markdown('<div class="auth-container">', unsafe_allow_html=True)
-
+        st.markdown('<div class="auth-form-container">', unsafe_allow_html=True)
+        
         st.markdown("""
         <div style="margin-bottom: 28px;">
             <div style="font-size: 1.5rem; font-weight: 800; color: #e2e8f0; margin-bottom: 6px; letter-spacing: -0.02em;">
@@ -60,6 +60,7 @@ def show():
             submitted = st.form_submit_button("Create Account →", use_container_width=True)
 
         if submitted:
+            # ... signup logic ...
             if not all([username, email, password, confirm]):
                 st.error("Please fill in all fields.")
             elif password != confirm:

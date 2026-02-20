@@ -68,11 +68,16 @@ def inject_css():
         margin: 1px 0 !important;
         box-shadow: none !important;
     }
+    /* Active sidebar button styling */
+    [data-testid="stSidebar"] .stButton > button:has(span:contains("→")) {
+        background: rgba(99, 102, 241, 0.15) !important;
+        color: #a5b4fc !important;
+        border-left: 2px solid #818cf8 !important;
+    }
     [data-testid="stSidebar"] .stButton > button:hover {
         background: rgba(99, 102, 241, 0.12) !important;
         color: #a5b4fc !important;
         transform: translateX(3px) !important;
-        box-shadow: none !important;
     }
 
     /* ===== MAIN BUTTONS ===== */
@@ -310,23 +315,14 @@ def inject_css():
     .score-warm { color: #fbbf24; font-weight: 700; }
     .score-cold { color: #38bdf8; font-weight: 700; }
 
-    /* ===== AUTH CONTAINER ===== */
-    .auth-container {
-        background: linear-gradient(135deg, rgba(12,16,32,0.95) 0%, rgba(18,10,40,0.9) 100%);
-        border: 1px solid rgba(99, 102, 241, 0.2);
-        border-radius: 28px;
-        padding: 44px 40px;
-        backdrop-filter: blur(24px);
-        box-shadow: 0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
-        position: relative;
-        overflow: hidden;
-    }
-    .auth-container::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(139,92,246,0.5), rgba(99,102,241,0.5), transparent);
+    /* ===== AUTH CONTAINER / FORM ===== */
+    .auth-form-container [data-testid="stForm"] {
+        background: linear-gradient(135deg, rgba(12,16,32,0.95) 0%, rgba(18,10,40,0.9) 100%) !important;
+        border: 1px solid rgba(99, 102, 241, 0.2) !important;
+        border-radius: 28px !important;
+        padding: 44px 40px !important;
+        backdrop-filter: blur(24px) !important;
+        box-shadow: 0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04) !important;
     }
 
     /* ===== DIVIDERS ===== */
@@ -427,19 +423,23 @@ def inject_css():
         border-radius: 16px;
         padding: 16px 18px;
         transition: all 0.25s ease;
-        cursor: pointer;
         display: flex; align-items: center; gap: 12px;
         backdrop-filter: blur(10px);
         margin-bottom: 8px;
+        pointer-events: none; /* Let clicks pass through to the button */
     }
-    .quick-tile:hover {
-        border-color: rgba(139, 92, 246, 0.45);
-        background: rgba(99,102,241,0.1);
-        transform: translateX(3px);
+    /* Style the button that will be placed INSIDE the tile in terms of flow */
+    .tile-button > div > button {
+        background: transparent !important;
+        border: 1px solid rgba(99, 102, 241, 0.18) !important;
+        color: #c7d2fe !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        height: 100% !important;
+        justify-content: flex-start !important;
+        margin-top: -64px !important; /* Pull up to overlap with the div above it */
+        opacity: 0 !important; /* Hide the button itself but keep it clickable */
     }
-    .quick-tile .qt-icon { font-size: 1.4rem; }
-    .quick-tile .qt-label { color: #c7d2fe; font-weight: 600; font-size: 0.9rem; }
-    .quick-tile .qt-sub { color: #475569; font-size: 0.76rem; margin-top: 2px; }
     </style>
     """, unsafe_allow_html=True)
 

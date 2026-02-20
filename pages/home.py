@@ -79,6 +79,7 @@ def show():
             ("💡", "Business Insights",    "Strategic AI recommendations",        "insights"),
         ]
         for icon, label, sub, page_key in features:
+            # Render the tile
             st.markdown(f"""
             <div class="quick-tile">
                 <span class="qt-icon">{icon}</span>
@@ -88,17 +89,13 @@ def show():
                 </div>
             </div>
             """, unsafe_allow_html=True)
-            # Invisible button overlay (positioned via button)
-            if st.button(f"→ {label}", key=f"quick_{page_key}", use_container_width=True):
+            
+            # Place the button below it and style it to overlap
+            st.markdown('<div class="tile-button">', unsafe_allow_html=True)
+            if st.button(f"Launch {label}", key=f"quick_{page_key}", use_container_width=True):
                 st.session_state["page"] = page_key
                 st.rerun()
-            # Hide button text – show only the tile above
-            st.markdown("""
-            <style>
-            div[data-testid="stHorizontalBlock"] + div .stButton > button[kind="secondary"] {
-                margin-top: -48px; opacity: 0; height: 48px;
-            }
-            </style>""", unsafe_allow_html=True)
+            st.markdown('</div>', unsafe_allow_html=True)
 
     with col_right:
         section_header("🕐 Recent Activity")

@@ -87,14 +87,10 @@ def render_sidebar():
 
         for icon, label, key in [("🏠", "Home", "home"), ("🚀", "Features", "features")]:
             is_active = cur == key
-            style = "background:rgba(99,102,241,0.15) !important; color:#a5b4fc !important; border-left:2px solid #818cf8 !important;" if is_active else ""
-            if is_active:
-                st.markdown(f"""<div style="{style}; border-radius:10px; padding:1px 0; margin:1px 0;">""", unsafe_allow_html=True)
-            if st.button(f"{icon}  {label}", key=f"nav_{key}", use_container_width=True):
+            prefix = "→ " if is_active else ""
+            if st.button(f"{icon}  {prefix}{label}", key=f"nav_{key}", use_container_width=True):
                 st.session_state["page"] = key
                 st.rerun()
-            if is_active:
-                st.markdown("</div>", unsafe_allow_html=True)
 
         # ── AI Tools ──────────────────────────────────────────────────────
         st.markdown('<div style="color:#374151;font-size:0.65rem;font-weight:700;letter-spacing:0.1em;padding:16px 4px 8px;">AI TOOLS</div>', unsafe_allow_html=True)
@@ -107,7 +103,9 @@ def render_sidebar():
             ("💡", "Business Insights", "insights"),
         ]
         for icon, label, key in tools:
-            if st.button(f"{icon}  {label}", key=f"nav_{key}", use_container_width=True):
+            is_active = cur == key
+            prefix = "→ " if is_active else ""
+            if st.button(f"{icon}  {prefix}{label}", key=f"nav_{key}", use_container_width=True):
                 st.session_state["page"] = key
                 st.rerun()
 
